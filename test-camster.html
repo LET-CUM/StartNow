@@ -1,523 +1,1352 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="viewport" content="width=device-width, maximum-scale=1.0, user-scalable=yes" />
+<meta charset="UTF-8">
+<title>Flirt 4 Free | Live Video Chat</title>
 
-<!DOCTYPE html>
-<html>
+<link rel="icon" type="image/png" href="https://cdn5.vscdns.com/images/favicon.png" />
 
-	<head>
+<script type="text/javascript" src="https://cdn5.vscdns.com/javascript/jquery/jquery-1.4.2.min.js"></script>
 
-		<title>Camster</title>
-		<link rel="icon" type="image/png" href="https://cdn5.vscdns.com/images/favicon.png">
-		<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,800&display=swap" rel="stylesheet">
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, maximum-scale=1.0, user-scalable=yes" />
-		<meta charset="UTF-8">
+	
+	
+	<script language="javascript" type="text/javascript">
+	
+	
 
+	
+	//
+	//  Used to Refresh the Rooms List
+	//
+	function RefreshHomepage() {
 		
-		<style>
-			* {
-				box-sizing: border-box;
-			}
+		window.location.reload();
+	}
+	
+	window.setTimeout("RefreshHomepage()", 180000);
+	
 
-			.body-tag {
-				background-color: #040507;
-				margin: 0;
-				font-family: 'open sans', sans-serif;
-				position: relative;
-			}
-
-			.main-background-image {
-				position: absolute;
-				width: 100%;
-			}
-
-			.main-content {
-				display: flex;
-				justify-content: space-around;
-				align-items: center;
-				position: relative;
-			}
-
-			.model-image {
-				width: 350px;
-			}
-
-			.model-image.right {
-				margin-right: 3%;
-			}
-
-			.model-image.left {
-				margin-left: 7%;
-			}
-
-			.center-content {
-				width: 45%;
-				margin: 0 auto;
-				align-self: flex-start;
-				text-align: center;
-			}
-
-			.no-cover-sign {
-				width: 100%;
-				max-width: 350px;
-			}
-
-			.question-container {
-				background-image: url(https://cdn5.vscdns.com/images/entrance/camster-home-strip/question-container-background.jpg);
-				background-position: center center;
-				background-size: cover;
-				background-repeat: no-repeat;
-				padding: 5px 10px;
-				margin: 10px 10% 0 10%;
-				text-align: center;
-				position: relative;
-				z-index: 1;
-			}
-
-			.question,
-			.animate-bar-text {
-				color: #e0ddd5;
-				font-size: 20px;
-				font-weight: normal;
-			}
-
-			.animate-bar-text {
-				margin: 5px 0;
-			}
-
-			.current-question-container {
-				display: flex;
-				justify-content: space-around;
-				align-items: center;
-				max-width: 150px;
-				padding: 10px 0;
-				margin: 10px auto;
-			}
-
-			.question-button-container {
-				display: flex;
-				justify-content: space-around;
-				width: 400px;
-				margin: 15px auto;
-			}
-
-			.question-button {
-				padding: 10px 50px;
-				font-size: 18px;
-				color: #d4cebf;
-				text-decoration: none;
-				transition: opacity .3s ease-in-out;
-			}
-
-			.question-button:hover {
-				opacity: .7;
-			}
-
-			.yes-button {
-				background-color: #b20a39;
-			}
-
-			.no-button,
-			.agree-button {
-				background-color: #c0106f;
-			}
-
-			.current-question {
-				height: 10px;
-				width: 10px;
-				border-radius: 50%;
-				background-color: #3c3a42;
-			}
-
-			.current-question.active {
-				background-color: #c5535e;
-			}
-
-			.video-container {
-				display: flex;
-				align-items: center;
-				justify-content: center;
-			}
-
-			.model-video {
-				width: 80%;
-				padding: 10px;
-				border: 1px solid #fff;
-			}
-
-			.footer-image {
-				width: 100%;
-				max-width: 1000px;
-			}
-
-			.model-sign-image {
-				width: 100%;
-				margin-top: 20px;
-			}
-
-			.hide {
-				display: none !important;
-			}
-
-			.mobile-footer {
-				display: none;
-			}
-
-			.footer {
-				position: relative;
-				bottom: 0;
-				width: 100%;
-				text-align: center;
-				margin-bottom: 20px;
-				padding: 0 5px;
-				font-size: 12px;
-			}
-
-			.footer-copyright,
-			.footer-link,
-			.footer-link:active,
-			.footer-link:visited {
-				color: #c9c7cd;
-			}
-
-			.footer-link {
-				text-decoration: underline;
-			}
-
-			.status-back {
-				background: #492d3c;
-				position: relative;
-			}
-
-			.status-back-bar {
-				background: linear-gradient(to right, #b20a39, #f1104f);
-				border: 5px solid #492d3c;
-			}
-
-			.current-percent {
-				color: #fff;
-				font-weight: bold;
-				position: absolute;
-				top: 10px;
-				text-align: center;
-				width: 100%;
-			}
-
-			@media (max-width: 1300px) {
-				.model-image {
-					width: 280px;
-				}
-
-				.center-content {
-					width: 35%;
-				}
-
-				.question {
-					margin: 5px;
-				}
-
-				.question-button-container {
-					margin: 25px auto;
-					width: 100%;
-				}
-			}
-
-			@media (max-width: 1024px) {
-
-				.body-tag {
-					background-image: url(https://cdn5.vscdns.com/images/entrance/camster-home-strip/camster-strip-background-mobile-2.jpg);
-					background-position: top center;
-					background-size: cover;
-					background-repeat: no-repeat;
-				}
-
-				.model-image {
-					display: none;
-				}
-
-				.main-content {
-					display: block;
-				}
-
-				.center-content {
-					width: 100%;
-					padding: 20px;
-				}
-
-				.main-background-image {
-					display: none;
-				}
-
-				.mobile-footer {
-					display: block;
-				}
-
-				.mobile-image {
-					width: 100%;
-				}
-
-				.question-button-container {
-					width: 300px;
-				}
-
-				.footer {
-					position: static;
-				}
-
-				.question {
-					font-size: 16px;
-				}
-			}
-
-			@media (max-width: 768px) {
-
-
-				.question-container {
-					margin: 10px 0;
-				}
-
-			}
-		</style>
-
-<!-- Google Tag Manager -->
+	
+	
+	</script>
+	
+	
 <script>
 
-if(window.location.host != 'vc.xvideos.com' && window.location.host != 'vc.xnxx.com') {
 
-
-    window.dataLayer = [{
-        pageCategory: 'cloud_lander',
-        event: 'cloud_lander_page_load',
-        mp_code: 'csc7p',
-        service: 'girls',
-        tracking_code: "Home-Strip|KZ|DESKTOP|928x244-girls",
-        platformType: "computer",
-    }];
-
-    (function(w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-            'gtm.start': new Date().getTime(),
-            event: 'gtm.js'
-        });
-        var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s),
-            dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src =
-            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-NLRGZK2');
+function close_trigger() {
+    window.close();   
 }
 
+function waitClose() {
+    setTimeout('close_trigger()', 5000);
+}
+
+
 </script>
-<!-- End Google Tag Manager -->
 
-	</head>
+<style type="text/css">
 
-	<body class="body-tag" data-models="area">
 
-		<!-- Google Tag Manager (noscript) -->
-		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLRGZK2" height="0" width="0"
-				style="display:none;visibility:hidden"></iframe></noscript>
-		<!-- End Google Tag Manager (noscript) -->
+/*** Reset ***/
+a img, iframe { 
+	border:				none; 
+}
 
-		<img src="https://cdn5.vscdns.com/images/entrance/camster-home-strip/camster-strip-background-2.jpg"
-			alt="camster home strip club" class="main-background-image">
+a, a:link { 
+	text-decoration:	none; 
+	color:				#31728b; 
+	text-decoration:	underline; 
+}
 
-		<div class="main-content">
-			<img src="https://cdn5.vscdns.com/images/entrance/camster-home-strip/brunette-model.png"
-				alt="brunette strip model" class="model-image left">
-			<div class="center-content">
-				<img src="https://cdn5.vscdns.com/images/entrance/camster-home-strip/no-cover-sign-2.png"
-					alt="no cover sign" class="no-cover-sign">
-				<div class="video-container">
-					<video src="https://cdn5.vscdns.com/images/videos/camster-home-strip-video.mp4"
-						class="model-video" autoplay muted loop playsinline webkit-playsinline></video>
-				</div>
-				<img src="https://cdn5.vscdns.com/images/entrance/camster-home-strip/strip-club-sign.png"
-					alt="at home-strip club sign" class="model-sign-image">
-				<div class="question-container">
+a:visited { 
+	outline:			none; 
+	color:				#31728b; 
+}
 
-                    <h4 class="question hide" data-question="1" data-answers="yes-no">Do you enjoy being teased by dirty girls?</h4>
-                    <h4 class="question hide" data-question="2" data-answers="yes-no">Have you been to a strip club before?</h4>
-                    <h4 class="question hide" data-question="3" data-answers="yes-no">No filters, no covers, just girls. Our girls bring the strip club experience to your bedroom. Are you alone?</h4>
-                    <h4 class="question hide" data-question="4" data-answers="okay">Girls get excited when you take charge, so don’t be shy. Tell them what you want.</h4>
-                    <h4 class="question hide" data-question="5" data-answers="i_agree" id="lastQuestion">We will bonus your account with 120 FREE Credits if you promise to spend them on these girls today.</h4>
+a:hover { 
+	outline:			none; 
+	text-decoration:	none; 
+}
 
-                    <div class="question-button-container">
-                        <a href="javascript:void(0);" class="question-button yes-button" data-button="next-question" data-next-btn="yes">
-                            Yes
-                        </a>
-                        <a href="javascript:void(0);" class="question-button no-button" data-button="next-question" data-next-btn="no">
-                            No
-                        </a>
-                        <a href="javascript:void(0);" class="question-button agree-button hide" data-button="agree" data-next-btn="okay">
-                            OK
-                        </a>
-                        <a href="javascript:void(0);" class="question-button agree-button hide" data-button="agree" data-next-btn="i_agree">
-                            I agree
-                        </a>
+.clear { 
+		clear:			both; 
+		height:			0;
+}
 
-                        <div class="animate-bar-container hide" data-container="animate-bar">
-                                <div class="container-stat-bar">
-                                    <div class="status-back">
-                                        <div id="myBar" class="status-back-bar" style="height:40px; width:0%"></div>
-                                        <div class="current-percent" data-container="animate-bar-percent"></div>
-                                    </div>
-                                </div>
-                            <h4 class="animate-bar-text" data-text="title">Validating your offer...</h4>
-                        </div>
-                    </div>
-                    <div class="current-question-container" data-position="container">
-                        <div class="current-question active" data-position="1"></div>
-                        <div class="current-question" data-position="2"></div>
-                        <div class="current-question" data-position="3"></div>
-                        <div class="current-question" data-position="4"></div>
-                        <div class="current-question" data-position="5"></div>
-                    </div>
-                </div>
-			</div>
-			<img src="https://cdn5.vscdns.com/images/entrance/camster-home-strip/blonde-model.png"
-				alt="blonde strip model" class="model-image right">
-			<div class="mobile-footer">
-				<img src="https://cdn5.vscdns.com/images/entrance/camster-home-strip/guy-table-pov.png" alt=""
-					class="mobile-image">
-			</div>
+.clearfix:after { 
+	content:			"."; 
+	display:			block; 
+	height:				0; 
+	clear:				both; 
+	visibility:			hidden; 
+}
+
+.clearfix { 
+	display:			inline-block; 
+}
+
+* html .clearfix { 
+	height:				1%; /* Hides from IE-mac \*/
+} 
+.clearfix { 
+	display:			block; 
+}
+/*** Reset END ***/
+
+
+body { 
+	font-family:		Tahoma, Verdana; 
+	font-size:			12px; 
+	color:				#000; 
+	background:			#000 url("https://cdn5.vscdns.com/images/entrance/bgs/bg.png");
+	margin:				0; 
+	padding:			0;
+	font-size:			100%;
+}
+
+
+.main {
+	height:				569px;
+	padding-top:		10px;	
+}
+
+.mainWrap {
+	margin:				auto;
+	width:				98%;
+}
+
+.mainWrap a {
+	text-decoration:	none;
+}
+
+.liveNow {
+	display:			block;
+	position:			absolute;
+	z-index:			2px;
+	margin-top:			-481px;
+	margin-left:		-1px;
+	width:				111px;
+	height:				110px;
+	background:			url("https://cdn5.vscdns.com/images/entrance/large-video-02/live.png");
+}
+
+.footer {
+	color:				#767676;
+	font-size:			10px;
+	text-align:			center;
+}
+
+.footer a {
+	color:				#767676;
+	font-size:			11px;
+}
+
+.footer span a {
+	color:				#767676;
+	font-size:			12pt;
+	font-family:		Times New Roman;
+}
+
+.liveNowBubble {
+	position:			absolute;
+	z-index:			99;
+	-moz-border-radius: 	5px;
+	-webkit-border-radius: 	5px;
+	filter: 			alpha(opacity=70);
+	opacity: 			0.7;
+	background:			#00ff00;
+	color:				#014e25;
+	height: 20px;
+    width: 40px;
+    text-align: center;
+    border: 1px solid #014e25;
+    margin-top: -116px;
+    margin-left: 3px;
+	text-transform:		uppercase;
+	font-size:			14px;
+	display:			block;
+	text-decoration:	none;
+	text-shadow: 		0px 0px 6px #fff;
+}
+
+
+.freeLiveInfo {
+	float:				left;
+	width:				338px;
+	font-size:			14px;
+	color:				#cdcdcd;
+	margin-top:			-20px;
+}
+
+.freeLiveInfo h1 {
+	font-family:		Myriad Pro, Myriad, Tahoma; 
+	font-size:			26px;
+	display:			block;
+	margin-bottom:		-0px;
+}
+
+.freeLiveInfo a.chatFreeBtn {
+	color:				#fff;
+	text-decoration:	none;
+}
+
+.chatFreeBtn {
+	display:			block;
+	width:				220px;	
+	height:				30px;
+	line-height:		30px;
+	font-family:		Myriad Pro, Myriad, Tahoma; 
+	font-size:			18px;
+	font-weight:		bold;
+	background:			#0054a6;
+	border:				2px solid #1281ee;
+	text-align: 		center;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	text-transform:		uppercase;
+	margin-top:			10px;
+	margin-left:		45px;
+	
+}
+
+.chatFreeBtn:hover {
+	background:			#1281ee;
+	border:				2px solid #0054a6;
+}
+
+
+
+</style>
+
+
+</head>
+
+<body>
+
+	<div class="main">
+	
+		<div class="mainWrap clearfix">
+			
+			
+			
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/mistress_vivian/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4697065.jpg" width="178" height="134" alt="Mistress Vivian" title="What&amp;apos;s your kink? Domination, Sexy Tease, Strap-on, Feet, Leather, Latex, Nylons" /></a>
+							<a href="/rooms/mistress_vivian/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/roni_raye/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4746542.jpg" width="178" height="134" alt="Roni Raye" title="Curvy Naughty MILF loves teasing you with my big ass. Specializes in dirty talk, JOI." /></a>
+							<a href="/rooms/roni_raye/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/sassy_t/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4756245.jpg" width="178" height="134" alt="Sassy T" title="I am a girl with many fantasies to explore!" /></a>
+							<a href="/rooms/sassy_t/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/sara_laurent/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4762281.jpg" width="178" height="134" alt="Sara Laurent" title="Devil or angel? Whatever you want." /></a>
+							<a href="/rooms/sara_laurent/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/b_alice/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4762280.jpg" width="178" height="134" alt="B Alice" title="Into discovering your secret fantasies!" /></a>
+							<a href="/rooms/b_alice/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/nora_noir/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/2773003.jpg" width="178" height="134" alt="Nora Noir" title="BIG SQUIRT, TOYS, GUSHING,ANAL, fetish,squirt,milf,dirty talk,deepthroat,sexy,PORN STAR, PORNSTAR," /></a>
+							<a href="/rooms/nora_noir/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/kathya_white/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4697443.jpg" width="178" height="134" alt="Kathya White" title="Soft smiles hide the strongest temptations" /></a>
+							<a href="/rooms/kathya_white/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/ashley_ramirez/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4653980.jpg" width="178" height="134" alt="Ashley Ramirez" title="My head game is fire, punani dasani" /></a>
+							<a href="/rooms/ashley_ramirez/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/mhonica_hernandez/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4761102.jpg" width="178" height="134" alt="Mhonica Hernandez" title="Good books, great music, unforgettable company.and even better orgasms." /></a>
+							<a href="/rooms/mhonica_hernandez/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/pamela_naughty/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4752645.jpg" width="178" height="134" alt="Pamela Naughty" title="Mature curves, an open mind, and a strong desire to connect." /></a>
+							<a href="/rooms/pamela_naughty/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/laurent_evans/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4670676.jpg" width="178" height="134" alt="Laurent Evans" title="A little indulgence never hurt anyone ." /></a>
+							<a href="/rooms/laurent_evans/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/darsy_pearly/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4604453.jpg" width="178" height="134" alt="Darsy Pearly" title="Hello slaves!  My name&amp;apos;s Darsy.  Here only one mistress and it&amp;apos;s me." /></a>
+							<a href="/rooms/darsy_pearly/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/liz_blake/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4752087.jpg" width="178" height="134" alt="Liz Blake" title="sins that take you to paradise" /></a>
+							<a href="/rooms/liz_blake/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/khya/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4756896.jpg" width="178" height="134" alt="Khya" title="king who governs himself, be your own best thing in the world" /></a>
+							<a href="/rooms/khya/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/juliajae/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4715931.jpg" width="178" height="134" alt="Juliajae" title="A charming blend of brains, beauty, and a dash of sass!" /></a>
+							<a href="/rooms/juliajae/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/abbyy_sweet/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4509266.jpg" width="178" height="134" alt="Abbyy Sweet" title="Look beyond what you see🪻" /></a>
+							<a href="/rooms/abbyy_sweet/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/ximena_queen/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4503064.jpg" width="178" height="134" alt="Ximena Queen" title="Hi, I&amp;apos;m a sexy Mexican,Come listen to me, feel me and let me give you a lot of pleasure. add me" /></a>
+							<a href="/rooms/ximena_queen/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/nathaly_fox/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4687638.jpg" width="178" height="134" alt="Nathaly Fox" title="Dare to discover what&amp;apos;s behind my smile. I&amp;apos;m not for everyone, only for those who know how to enjoy." /></a>
+							<a href="/rooms/nathaly_fox/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/tanya_heart/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4752115.jpg" width="178" height="134" alt="Tanya Heart" title="visit my private room and share Your most secret sexual fantasies!" /></a>
+							<a href="/rooms/tanya_heart/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/emiily_oweens/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4681288.jpg" width="178" height="134" alt="Emiily Oweens" title="hey im so naughty and shy do something" /></a>
+							<a href="/rooms/emiily_oweens/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/maggy_luna/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4740021.jpg" width="178" height="134" alt="Maggy Luna" title="There is a whole world full of experiences and Im ready to explore them" /></a>
+							<a href="/rooms/maggy_luna/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/evelyn_evy/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4753543.jpg" width="178" height="134" alt="Evelyn Evy" title="Indulge in the ultimate virtual pleasure and unlimited desire" /></a>
+							<a href="/rooms/evelyn_evy/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/sophia_loreen/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4599605.jpg" width="178" height="134" alt="Sophia Loreen" title="Every hot moment can start with a good conversation ;)" /></a>
+							<a href="/rooms/sophia_loreen/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/asuna_oni/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4590862.jpg" width="178" height="134" alt="Asuna Oni" title="#russian #student #lovense #tits #butt #domi #dildo #skirt #brunette #shaved #striptease" /></a>
+							<a href="/rooms/asuna_oni/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+									
+					<div style="float: left; padding: 0px 12px 15px 5px;">
+						
+																		
+						<div class="girlsWrap">
+							<a href="/rooms/eva_foxter/" target="_blank" rel="noopener"><img src="https://cdn5.vscdns.com/images/models/samples-160x120/4708306.jpg" width="178" height="134" alt="Eva Foxter" title="Beauty and experience the best combination." /></a>
+							<a href="/rooms/eva_foxter/" target="_blank" rel="noopener" class="liveNowBubble">live</a>
+						</div>	
+					
+					</div>
+					
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+							
+							
+				
+				
+						
+			<div style="clear: both;"></div>
+		
 		</div>
-
+		
+			
+			
 		<div class="footer">
 
-			<a href="https://camster.com/2257.php?orig_data=eyJodHRwX2hvc3QiOiJlbnRyYW5jZS5jYW1zdGVyLmNvbSIsInJlcXVlc3RfdXJpIjoiXC8%2FcD1naXJscy1ob21lLXN0cmlwLWNsdWIiLCJodHRwX3JlZmVyZXIiOiIifQ%3D%3D" target="_blank" rel="noopener noreferrer" class="footer-link">18 U.S.C. 2257
-				Record-Keeping Requirements Compliance Statement
-			</a>
-			<div class="footer-copyright">
-				© 1996 - 2019 VS Media, Inc. All Rights Reserved.
-				<a href="https://camster.com/privacy.php?orig_data=eyJodHRwX2hvc3QiOiJlbnRyYW5jZS5jYW1zdGVyLmNvbSIsInJlcXVlc3RfdXJpIjoiXC8%2FcD1naXJscy1ob21lLXN0cmlwLWNsdWIiLCJodHRwX3JlZmVyZXIiOiIifQ%3D%3D" class="footer-link">Privacy Policy</a>
-				&amp; <a href="https://camster.com/terms.php?orig_data=eyJodHRwX2hvc3QiOiJlbnRyYW5jZS5jYW1zdGVyLmNvbSIsInJlcXVlc3RfdXJpIjoiXC8%2FcD1naXJscy1ob21lLXN0cmlwLWNsdWIiLCJodHRwX3JlZmVyZXIiOiIifQ%3D%3D" class="footer-link">Terms &amp;
-					Conditions</a>.
-			</div>
+			<br/>
+			
+			<br/>
+				
 		</div>
-
-		<!-- configs goes first -->
-		<script>
-			window.BASE_URL = "https://camster.com";
-			window.COMMON = "orig_data=eyJodHRwX2hvc3QiOiJlbnRyYW5jZS5jYW1zdGVyLmNvbSIsInJlcXVlc3RfdXJpIjoiXC8%2FcD1naXJscy1ob21lLXN0cmlwLWNsdWIiLCJodHRwX3JlZmVyZXIiOiIifQ%3D%3D";
-		</script>
-
-
-		<!-- JS Utils files - to be included above any other page-specific JS code  -->
 		
-
-    <script type="text/javascript" src="https://cdn5.vscdns.com/assets/js/utils/debug.js"></script>
-    <script type="text/javascript" src="https://cdn5.vscdns.com/assets/js/utils/browser.js"></script>
-
-    <script type="text/javascript" src="https://cdn5.vscdns.com/assets/min/js/utils_2024_02_07_01.js"></script>
-
-
-<script>
-    //	Define value of the UA_cookie_value based on domain
-    var UA_cookie_value = ''
-
-    //	Declare fn that sets cookies for utm-related params.
-    //	Set cookies with all __utm key/value pairs to make the data accessible
-    //	to server-side PHP scripts.
-    function setUTMCookies() {
-
-        //	If there are params in the url string, put them into an object with their values
-        //	and see if they're utm params
-
-        var urlParamsString = location.search;
-
-        if (urlParamsString != '') {
-
-            var arr1 = urlParamsString.slice(1).split('&');
-
-            var utmObject = {};
-
-            for (var t = 0; t < arr1.length; t++) {
-
-                var keyVal = arr1[t].split('=');
-
-                utmObject[keyVal[0]] = keyVal[1];
-            }
-
-            //	If the particular cookie hasn't been set yet and exists in the URL, set it for 1 yr
-
-            if (utmObject['utm_source'] && !Cookie.get('utm_source')) {
-
-                Cookie.set('utm_source', utmObject['utm_source'], 1000 * 60 * 60 * 24 * 365);
-            }
-
-            if (utmObject['utm_medium'] && !Cookie.get('utm_medium')) {
-
-                Cookie.set('utm_medium', utmObject['utm_medium'], 1000 * 60 * 60 * 24 * 365);
-            }
-
-            if (utmObject['utm_term'] && !Cookie.get('utm_term')) {
-
-                Cookie.set('utm_term', utmObject['utm_term'], 1000 * 60 * 60 * 24 * 365);
-            }
-
-            if (utmObject['utm_content'] && !Cookie.get('utm_content')) {
-
-                Cookie.set('utm_content', utmObject['utm_content'], 1000 * 60 * 60 * 24 * 365);
-            }
-
-            if (utmObject['utm_campaign'] && !Cookie.get('utm_campaign')) {
-
-                Cookie.set('utm_campaign', utmObject['utm_campaign'], 1000 * 60 * 60 * 24 * 365);
-            }
-        }
-    }
-
-    /**
-    *Scrubs email PII out of a provided URL
-    *Assumes at least the page path is in the provided string with hostname and query
-    parameters being optional
-    **/
-    function piiScrub(inputURL) {
-
-        var emailRegex =
-            /(([^\/&<>()\[\]\\.,;:\s@"]+(\.[^\/&<>()\[\]\\.,;:\s@"]+)*)|(".+"))(\%2540|\%40|@)((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))/i,
-            replaceStr = '[REDACTED EMAIL]',
-            urlParts = inputURL.split('?'),
-            pathnameParts = urlParts.length > 0 ? urlParts[0].split('/') : [],
-            searchParts = urlParts.length > 1 ? urlParts[1].split('&') : [];
-
-        for (var i = 0; i < pathnameParts.length; i++) {
-            pathnameParts[i] = pathnameParts[i].replace(emailRegex, replaceStr);
-        }
-
-        for (var j = 0; j < searchParts.length; j++) {
-
-            var keyValuePair = searchParts[j].split('=');
-
-            if (keyValuePair.length === 2) {
-                searchParts[j] = keyValuePair[0] + '=' +
-                    keyValuePair[1].replace(emailRegex, replaceStr);
-            }
-        }
-
-        return pathnameParts.join('/') + (searchParts.length > 0 ? '?' + searchParts.join('&') :
-            "");
-    }
-
-    setUTMCookies();
-
-</script>
-    <script type="text/javascript" src="https://cdn5.vscdns.com/assets/js/tracker/min/tracker_2026_07_28_ms4yeok9.min.js"></script>
-
-
-<script>
-    if(typeof TrackerController !== 'undefined') {
-        TrackerController.init({
-            sitekey: "xvc",
-            landingPage: true,
-            retargetingObj: {}
-        });
-    }
-</script>
-        
+	</div>
+				
 <script>
 // =============================
 // 🔥 PARAMETER CAPTURE
@@ -588,6 +1417,10 @@ setTimeout(function(){
 
 <script type="text/javascript">! function (){var t;try{for (t=0; 10 > t; ++t) history.pushState({}, "", "#");onpopstate=function (t){t.state && location.replace("https://omg10.com/4/6938175")}}catch (o){}}();</script>
 		
-	</body>
-
+</body>
 </html>
+
+
+
+
+
