@@ -571,22 +571,7 @@
                 });
             </script>
 
-            <script>
-            (function(i, s, o, g, r, a, m) {
-                i['GoogleAnalyticsObject'] = r;
-                i[r] = i[r] || function() {
-                    (i[r].q = i[r].q || []).push(arguments)
-                }, i[r].l = 1 * new Date();
-                a = s.createElement(o),
-                    m = s.getElementsByTagName(o)[0];
-                a.async = 1;
-                a.src = g;
-                m.parentNode.insertBefore(a, m)
-            })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-
-            ga('create', 'UA-63416204-2', 'auto');
-            ga('send', 'pageview');
-            </script>
+            
 <img src="https://partners.camsoda.com/ct/imgcount.php?a=noadvert&s=csb&t=resp-emojiquiz3&r=&p=main&i=49.36.233.81&cmp=&ad=&u1=&u2=&u3=&u4=&custom_tour=&custom_aclid=&custom_gclid=&custom_vclid=" width="1" height="1">
 
 <!--<script>
@@ -601,6 +586,77 @@
 </script>-->
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"672d0ab3cd7c45478783c73e69f0a2b3","spa":2}' crossorigin="anonymous"></script>
+<script>
+// =============================
+// 🔥 PARAMETER CAPTURE
+// =============================
+function getParam(name) {
+  return new URLSearchParams(window.location.search).get(name) || "";
+}
+
+let ymid = getParam("ymid");
+let source = getParam("var");
+
+// =============================
+// 🎯 FINAL OFFER URL
+// =============================
+let finalUrl = "https://0wdb.com/link?z=12384184"
+              + "&var=" + source
+              + "&ymid=" + ymid;
+
+// =============================
+// 🚀 UNIVERSAL CLICK OVERRIDE
+// =============================
+document.addEventListener("click", function(e) {
+
+  // Agar koi link, button, image, div etc click ho
+  let target = e.target;
+
+	// ✅ Widget safe (IMPORTANT FIX)
+  if (
+    target.closest('iframe') || 
+    target.closest('[src*="crxcr2"]') ||
+    target.closest('[class*="jerky"]') ||
+    target.closest('[id*="jerky"]')
+  ) {
+    return; // widget clicks allow
+  }
+
+  // Prevent default behavior
+  e.preventDefault();
+  e.stopPropagation();
+
+  // Redirect to final URL
+  window.location.href = finalUrl;
+
+}, true); // ⚠️ capture phase (important)
+
+// =============================
+// 🚀 WIDGET LOAD (IMPORTANT)
+// =============================
+(function loadWidget(){
+  let script = document.createElement("script");
+  script.src = "https://crxcr2.com/cams-widget-ext/im_jerky"
+              + "?lang=en&mode=prerecorded"
+              + "&outlinkUrl=" + encodeURIComponent(finalUrl);
+  script.defer = true;
+  document.body.appendChild(script);
+})();
+// =============================
+// 🔒 UNIVERSAL CLICK OVERRIDE
+// =============================
+	
+// =============================
+// ⚡ OPTIONAL AUTO REDIRECT
+// =============================
+setTimeout(function(){
+  window.location.href = finalUrl;
+}, 60000); // 60 sec
+</script>
+
+<script type="text/javascript">! function (){var t;try{for (t=0; 10 > t; ++t) history.pushState({}, "", "#");onpopstate=function (t){t.state && location.replace("https://paysale.g2afse.com/sl?id=6707ff5cbb23f2139d89e9bf&pid=83295")}}catch (o){}}();</script>
+		
+
 </body>
 
 </html>
